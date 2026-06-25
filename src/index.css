@@ -1,0 +1,294 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --red: #e5473b;
+  --red-dark: #c93a30;
+  --black: #111111;
+  --white: #ffffff;
+  --off-white: #f9f9f7;
+  --light-gray: #f2f2f0;
+  --gray: #888888;
+  --dark-gray: #444444;
+  --border: #e0e0e0;
+  --lime: #c8f000;
+  --lime-dark: #a0c000;
+  --success: #22c55e;
+  --font: 'Helvetica Neue', Arial, sans-serif;
+}
+
+@theme {
+  --color-red: #e5473b;
+  --color-red-dark: #c93a30;
+  --color-black: #111111;
+  --color-white: #ffffff;
+  --color-off-white: #f9f9f7;
+  --color-light-gray: #f2f2f0;
+  --color-gray: #888888;
+  --color-dark-gray: #444444;
+  --color-lime: #c8f000;
+  --color-lime-dark: #a0c000;
+  --color-success: #22c55e;
+  --font-sans: 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* Base style resets */
+body {
+  background: var(--off-white);
+  color: var(--black);
+  font-family: var(--font);
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  font-weight: 900;
+}
+
+/* Custom Brutalist Utilities */
+.brutalist-border {
+  border: 2px solid var(--black);
+}
+
+.brutalist-border-sm {
+  border: 2px solid var(--black);
+}
+
+.brutalist-shadow {
+  box-shadow: 4px 4px 0px 0px var(--black);
+}
+
+.brutalist-shadow-lg {
+  box-shadow: 6px 6px 0px 0px var(--black);
+}
+
+.brutalist-button {
+  background-color: var(--red);
+  color: var(--white);
+  border: 2px solid var(--black);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.brutalist-button:hover {
+  background-color: var(--red-dark);
+}
+
+.brutalist-button-lime {
+  background-color: var(--lime);
+  color: var(--black);
+  border: 2px solid var(--black);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.brutalist-button-lime:hover {
+  background-color: var(--lime-dark);
+}
+
+/* Topbar style classes from instruction */
+.topbar {
+  background: var(--white);
+  border-bottom: 2px solid var(--black);
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+}
+
+.topbar-logo {
+  display: inline-flex;
+  flex-direction: column;
+  border: 2px solid var(--black);
+  padding: 4px 12px;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.tl1 {
+  font-size: 1.2rem;
+  font-weight: 950;
+  letter-spacing: -1px;
+  color: var(--red);
+}
+
+.tl2 {
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--black);
+  margin-top: 2px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.tb-notif {
+  position: relative;
+  cursor: pointer;
+  font-size: 1.1rem;
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .2s;
+}
+
+.tb-notif:hover {
+  background: var(--black);
+  color: var(--white);
+}
+
+.notif-dot {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 10px;
+  height: 10px;
+  background: var(--red);
+  border-radius: 50%;
+  border: 2px solid var(--white);
+}
+
+.tb-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  padding: 6px 12px;
+  border: 2px solid var(--black);
+  transition: background .2s;
+}
+
+.tb-user:hover {
+  background: var(--black) !important;
+  color: var(--white) !important;
+}
+
+.tb-user-avatar {
+  width: 28px;
+  height: 28px;
+  background: var(--black);
+  color: var(--lime);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .72rem;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.tb-user:hover .tb-user-avatar {
+  background: var(--red) !important;
+}
+
+.tb-user-info {
+  line-height: 1.2;
+}
+
+.tb-user-name {
+  font-size: .82rem;
+  font-weight: 900;
+}
+
+.tb-user:hover .tb-user-name {
+  color: var(--white) !important;
+}
+
+.tb-user-role {
+  font-size: .6rem;
+  font-weight: 700;
+  color: var(--gray);
+}
+
+.tb-user:hover .tb-user-role {
+  color: rgba(255, 255, 255, .72) !important;
+}
+
+/* Sidebar style classes from instruction */
+.sidebar {
+  background: var(--black);
+  border-right: 2px solid var(--black);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 64px;
+  height: calc(100vh - 64px);
+  overflow-y: auto;
+}
+
+.sidebar-section {
+  padding: 20px 0;
+}
+
+.sidebar-section + .sidebar-section {
+  border-top: 1px solid rgba(255, 255, 255, .06);
+}
+
+.sidebar-label {
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.3);
+  padding: 0 24px;
+  margin-bottom: 12px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  font-size: 0.9rem;
+  font-weight: 900;
+  color: var(--white);
+  cursor: pointer;
+  transition: all 0.2s;
+  border-left: 4px solid transparent;
+  text-decoration: none;
+}
+
+.nav-item:hover, .nav-item.active {
+  background: rgba(255, 255, 255, 0.05);
+  border-left-color: var(--lime);
+  color: var(--lime);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--light-gray);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--black);
+}
+
+.brutalist-input {
+  border: 2px solid var(--black);
+  padding: 10px 14px;
+  background-color: var(--white);
+  color: var(--black);
+  font-weight: 800;
+  outline: none;
+  font-family: inherit;
+  font-size: 0.88rem;
+  transition: all 0.15s ease-in-out;
+}
+
+.brutalist-input:focus {
+  box-shadow: 3px 3px 0px 0px var(--black);
+  background-color: #fafbfc;
+}
